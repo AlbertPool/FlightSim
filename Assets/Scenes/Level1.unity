@@ -1085,7 +1085,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &38892545
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1573,8 +1573,12 @@ MonoBehaviour:
   esp32Reader: {fileID: 2096457168}
   sensorMinCm: 4
   sensorMaxCm: 10
-  rollSensorMinCm: 3
-  rollSensorMaxCm: 6
+  rollLeftReleasedCm: 8
+  rollLeftPressedCm: 3
+  rollRightReleasedCm: 8
+  rollRightPressedCm: 3
+  rollDeadzone: 0.1
+  invertRoll: 0
   sensorMarginCm: 0.05
   groundCheckDistance: 4
   groundLayers:
@@ -17757,6 +17761,10 @@ PrefabInstance:
     - target: {fileID: 7187060789200942612, guid: 3d69ae3e740acfc4ca1b4cdda22d9446, type: 3}
       propertyPath: m_Name
       value: Lake
+      objectReference: {fileID: 0}
+    - target: {fileID: 7187060789200942612, guid: 3d69ae3e740acfc4ca1b4cdda22d9446, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7785544591138735523, guid: 3d69ae3e740acfc4ca1b4cdda22d9446, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -38297,7 +38305,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1119840521
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -69431,6 +69439,8 @@ MonoBehaviour:
   targetValue: 0
   usbValue2: 0
   targetValue2: 0
+  usbValue3: 0
+  targetValue3: 0
   smoothSpeed: 5
   retryInterval: 3
   preferredPort: 
