@@ -360,7 +360,7 @@ MonoBehaviour:
   frontWingMaxDeflection: 8
   frontWingResponseSpeed: 45
   esp32Reader: {fileID: 2096457168}
-  hoogteVolOmlaagCm: 4
+  hoogteVolOmlaagCm: 0
   hoogteVolOmhoogCm: 10
   linksLosgelatenCm: 8
   linksMaxIngedruktCm: 3
@@ -2579,7 +2579,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1124540083}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 58bc52bc9a1904b4e966a10ede8e5a1d, type: 3}
   m_Name: 
@@ -2622,7 +2622,26 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
+--- !u!114 &1316813777
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1316813776}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71b70b7c253f5aa41b1dea527de0ff1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _targetIndicatorManager: {fileID: 2019404596}
+  _targets:
+  - {fileID: 316359286}
+  - {fileID: 1332299039}
+  - {fileID: 264463366}
+  - {fileID: 87658942}
+  - {fileID: 728788419}
 --- !u!4 &1316813778
 Transform:
   m_ObjectHideFlags: 0
@@ -3942,9 +3961,9 @@ MonoBehaviour:
   targetValue3: 0
   smoothSpeed: 5
   retryInterval: 3
-  preferredPort: COM5
+  preferredPort: 
   bootWaitSeconds: 2
-  handshakeTimeout: 6
+  handshakeTimeout: 4
   dataTimeout: 5
   enableDtrRts: 1
   debugLogs: 1

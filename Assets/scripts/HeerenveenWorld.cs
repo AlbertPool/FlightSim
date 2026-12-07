@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 /// <summary>
-/// Builds a lightweight "Heerenveen around 1910" landscape around the existing terrain:
+/// Builds a lightweight "Heerenveen around 1910" landscape, optionally around an existing terrain:
 /// flat Frisian polder land (meadows, ditches and canals painted into one ground texture),
 /// the town along the Compagnonsvaart with brick houses, a church, drawbridges and barges,
 /// farms, windmills, tree-lined lanes and the Oranjewoud woods.
@@ -20,16 +20,16 @@ using UnityEngine.Rendering;
 public class HeerenveenWorld : MonoBehaviour
 {
     [Header("References")]
-    [Tooltip("Terrain the landscape is built around. Uses the active terrain when empty.")]
+    [Tooltip("Optional terrain to build around. If empty, generates its own flat ground at this object's height.")]
     [SerializeField] private Terrain terrain;
     [Tooltip("A URP Lit material used as a template for all generated materials (makes sure the shader is included in builds).")]
     [SerializeField] private Material baseMaterial;
 
     [Header("World")]
     [SerializeField] private int seed = 1910;
-    [Tooltip("Half the width of the generated world, measured from the centre of the terrain.")]
+    [Tooltip("Half the width of the generated world, measured from the terrain centre or this object's position.")]
     [SerializeField, Min(1000f)] private float worldHalfSize = 4500f;
-    [Tooltip("Distance over which the outer ground blends from the terrain edge height to the flat polder height.")]
+    [Tooltip("Distance over which generated ground blends from the terrain edge to the flat polder height.")]
     [SerializeField, Min(20f)] private float edgeBlendDistance = 200f;
     [SerializeField, Range(512, 4096)] private int groundTextureSize = 2048;
     [SerializeField, Min(200f)] private float chunkSize = 750f;
@@ -37,7 +37,7 @@ public class HeerenveenWorld : MonoBehaviour
     [SerializeField, Min(0.1f)] private float objectScale = 1f;
 
     [Header("Heerenveen (town)")]
-    [Tooltip("Town centre relative to the middle of the terrain's north (+Z) edge.")]
+    [Tooltip("Town centre relative to the terrain's north edge, or this object's position when no terrain is assigned.")]
     [SerializeField] private Vector2 townOffset = new Vector2(150f, 620f);
     [SerializeField, Min(200f)] private float townLength = 760f;
     [SerializeField, Min(4f)] private float canalWidth = 18f;
@@ -279,11 +279,12 @@ public class HeerenveenWorld : MonoBehaviour
 
     private void SetupLayout()
     {
-        if (terrain == null) terrain = Terrain.activeTerrain;
         hasTerrain = terrain != null && terrain.terrainData != null;
 
         if (hasTerrain)
         {
+            FillTerrainHoles();
+
             Vector3 p = terrain.GetPosition();
             Vector3 size = terrain.terrainData.size;
             terrainRect = new Rect(p.x, p.z, size.x, size.z);
@@ -399,6 +400,32 @@ public class HeerenveenWorld : MonoBehaviour
     {
         if (!hasTerrain) return baseY;
         return terrain.SampleHeight(new Vector3(p.x, 0f, p.y)) + terrain.GetPosition().y;
+    }
+
+    private void FillTerrainHoles()
+    {
+        TerrainData data = terrain.terrainData;
+        int resolution = data.holesResolution;
+        bool[,] holes = data.GetHoles(0, 0, resolution, resolution);
+        bool hasHole = false;
+
+        for (int y = 0; y < resolution; y++)
+        for (int x = 0; x < resolution; x++)
+        {
+            if (holes[y, x]) continue;
+            hasHole = true;
+            holes[y, x] = true;
+        }
+
+        if (!hasHole) return;
+
+#if UNITY_EDITOR
+        UnityEditor.Undo.RegisterCompleteObjectUndo(data, "Fill Heerenveen terrain holes");
+#endif
+        data.SetHoles(0, 0, holes);
+#if UNITY_EDITOR
+        data.SyncTexture(TerrainData.HolesTextureName);
+#endif
     }
 
     private bool InWorld(Vector2 p, float margin)
@@ -1218,8 +1245,6 @@ public class HeerenveenWorld : MonoBehaviour
         for (int j = 0; j < zs.Count - 1; j++)
         for (int i = 0; i < xs.Count - 1; i++)
         {
-            Vector2 c = new Vector2((xs[i] + xs[i + 1]) * 0.5f, (zs[j] + zs[j + 1]) * 0.5f);
-            if (hasTerrain && terrainRect.Contains(c)) continue;
             int v00 = j * xs.Count + i, v10 = v00 + 1, v01 = v00 + xs.Count, v11 = v01 + 1;
             tris.Add(v00); tris.Add(v01); tris.Add(v11);
             tris.Add(v00); tris.Add(v11); tris.Add(v10);

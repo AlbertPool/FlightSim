@@ -192,10 +192,6 @@ PrefabInstance:
       value: Ring8
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       propertyPath: m_TagString
       value: Untagged
       objectReference: {fileID: 0}
@@ -364,12 +360,12 @@ MonoBehaviour:
   frontWingMaxDeflection: 8
   frontWingResponseSpeed: 45
   esp32Reader: {fileID: 2096457168}
-  hoogteVolOmlaagCm: 7.64
-  hoogteVolOmhoogCm: 10.61
-  linksLosgelatenCm: 17.2
-  linksMaxIngedruktCm: 20.2
-  rechtsLosgelatenCm: 19.2
-  rechtsMaxIngedruktCm: 21.31
+  sensorMinCm: 4
+  sensorMaxCm: 10
+  rollLeftReleasedCm: 8
+  rollLeftPressedCm: 3
+  rollRightReleasedCm: 8
+  rollRightPressedCm: 3
   rollDeadzone: 0.1
   invertRoll: 0
   sensorMarginCm: 0.05
@@ -518,10 +514,6 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       propertyPath: m_Name
       value: Ring5
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       propertyPath: m_TagString
@@ -756,10 +748,6 @@ PrefabInstance:
       value: Ring6
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       propertyPath: m_TagString
       value: Untagged
       objectReference: {fileID: 0}
@@ -865,10 +853,6 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       propertyPath: m_Name
       value: Ring1
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       propertyPath: m_TagString
@@ -1684,10 +1668,6 @@ PrefabInstance:
       value: Ring9
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       propertyPath: m_TagString
       value: Untagged
       objectReference: {fileID: 0}
@@ -1793,10 +1773,6 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       propertyPath: m_Name
       value: Ring10
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       propertyPath: m_TagString
@@ -2285,10 +2261,6 @@ PrefabInstance:
       value: Ring3
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       propertyPath: m_TagString
       value: Untagged
       objectReference: {fileID: 0}
@@ -2464,10 +2436,6 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       propertyPath: m_Name
       value: Ring2
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       propertyPath: m_TagString
@@ -2956,10 +2924,6 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       propertyPath: m_Name
       value: Ring7
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       propertyPath: m_TagString
@@ -3658,10 +3622,6 @@ PrefabInstance:
       value: Ring4
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       propertyPath: m_TagString
       value: Untagged
       objectReference: {fileID: 0}
@@ -3982,11 +3942,8 @@ MonoBehaviour:
   targetValue3: 0
   smoothSpeed: 5
   retryInterval: 3
-  preferredPort: COM5
+  preferredPort: 
   bootWaitSeconds: 2
-  handshakeTimeout: 6
-  dataTimeout: 5
-  enableDtrRts: 1
   debugLogs: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
