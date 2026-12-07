@@ -438,10 +438,14 @@ MonoBehaviour:
   frontWingMaxDeflection: 8
   frontWingResponseSpeed: 45
   esp32Reader: {fileID: 2096457168}
-  sensorMinCm: 4
-  sensorMaxCm: 10
-  rollSensorMinCm: 3
-  rollSensorMaxCm: 6
+  hoogteVolOmlaagCm: 0
+  hoogteVolOmhoogCm: 10
+  linksLosgelatenCm: 8
+  linksMaxIngedruktCm: 3
+  rechtsLosgelatenCm: 8
+  rechtsMaxIngedruktCm: 3
+  rollDeadzone: 0.1
+  invertRoll: 0
   sensorMarginCm: 0.05
   groundCheckDistance: 4
   groundLayers:
@@ -3026,7 +3030,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1124540083}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 58bc52bc9a1904b4e966a10ede8e5a1d, type: 3}
   m_Name: 
@@ -3148,7 +3152,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1316813777
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4378,10 +4382,15 @@ MonoBehaviour:
   targetValue: 0
   usbValue2: 0
   targetValue2: 0
+  usbValue3: 0
+  targetValue3: 0
   smoothSpeed: 5
   retryInterval: 3
   preferredPort: 
   bootWaitSeconds: 2
+  handshakeTimeout: 4
+  dataTimeout: 5
+  enableDtrRts: 1
   debugLogs: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
