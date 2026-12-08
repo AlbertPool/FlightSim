@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Globalization;
+using UnityEngine.Serialization;
 
 [RequireComponent(typeof(Rigidbody))]
 public class PlaneScript : MonoBehaviour
@@ -29,19 +30,31 @@ public class PlaneScript : MonoBehaviour
     [Header("ESP32 Besturing")]
     [SerializeField] private ESP32reader esp32Reader;
 
-    [Header("Hoogte sensor (sensor 1)")]
-    [SerializeField] private float sensorMinCm = 3f;
-    [SerializeField] private float sensorMaxCm = 6f;
+    [Header("Kalibratie hoogte (sensor 1)")]
+    [Tooltip("Bij deze afstand (cm) of minder: VOL OMLAAG (input -1).")]
+    [FormerlySerializedAs("sensorMinCm")]
+    [SerializeField] private float hoogteVolOmlaagCm = 3f;
+    [Tooltip("Bij deze afstand (cm) of meer: VOL OMHOOG (input +1). Precies in het midden = recht vliegen.")]
+    [FormerlySerializedAs("sensorMaxCm")]
+    [SerializeField] private float hoogteVolOmhoogCm = 6f;
 
-    [Header("Roll via 2 sensoren (sensor 2 = links, sensor 3 = rechts)")]
-    [Tooltip("Afstand (cm) van de LINKER sensor als die NIET ingedrukt is.")]
-    [SerializeField] private float rollLeftReleasedCm = 8f;
-    [Tooltip("Afstand (cm) van de LINKER sensor als die VOLLEDIG ingedrukt is.")]
-    [SerializeField] private float rollLeftPressedCm = 3f;
-    [Tooltip("Afstand (cm) van de RECHTER sensor als die NIET ingedrukt is.")]
-    [SerializeField] private float rollRightReleasedCm = 8f;
-    [Tooltip("Afstand (cm) van de RECHTER sensor als die VOLLEDIG ingedrukt is.")]
-    [SerializeField] private float rollRightPressedCm = 3f;
+    [Header("Kalibratie roll links (sensor 2)")]
+    [Tooltip("Afstand (cm) als je NIET indrukt. Vanaf hier begint de input (0).")]
+    [FormerlySerializedAs("rollLeftReleasedCm")]
+    [SerializeField] private float linksLosgelatenCm = 8f;
+    [Tooltip("Afstand (cm) als je MAXIMAAL indrukt. Hier is de input vol (1).")]
+    [FormerlySerializedAs("rollLeftPressedCm")]
+    [SerializeField] private float linksMaxIngedruktCm = 3f;
+
+    [Header("Kalibratie roll rechts (sensor 3)")]
+    [Tooltip("Afstand (cm) als je NIET indrukt. Vanaf hier begint de input (0).")]
+    [FormerlySerializedAs("rollRightReleasedCm")]
+    [SerializeField] private float rechtsLosgelatenCm = 8f;
+    [Tooltip("Afstand (cm) als je MAXIMAAL indrukt. Hier is de input vol (1).")]
+    [FormerlySerializedAs("rollRightPressedCm")]
+    [SerializeField] private float rechtsMaxIngedruktCm = 3f;
+
+    [Header("Roll overig")]
     [Tooltip("Dode zone (0-1): verschil tussen links en rechts kleiner dan dit = geen roll.")]
     [Range(0f, 0.5f)]
     [SerializeField] private float rollDeadzone = 0.1f;
@@ -218,8 +231,8 @@ public class PlaneScript : MonoBehaviour
         if (espActive)
         {
             dbgVertNorm = Mathf.InverseLerp(
-                sensorMinCm + sensorMarginCm,
-                sensorMaxCm - sensorMarginCm,
+                hoogteVolOmlaagCm + sensorMarginCm,
+                hoogteVolOmhoogCm - sensorMarginCm,
                 esp32Reader.usbValue
             );
 
@@ -238,11 +251,11 @@ public class PlaneScript : MonoBehaviour
         {
             // 0 = losgelaten, 1 = volledig ingedrukt
             dbgRollLeft = esp32Reader.HasRollLeft
-                ? Mathf.InverseLerp(rollLeftReleasedCm, rollLeftPressedCm, esp32Reader.usbValue2)
+                ? Mathf.InverseLerp(linksLosgelatenCm, linksMaxIngedruktCm, esp32Reader.usbValue2)
                 : 0f;
 
             dbgRollRight = esp32Reader.HasRollRight
-                ? Mathf.InverseLerp(rollRightReleasedCm, rollRightPressedCm, esp32Reader.usbValue3)
+                ? Mathf.InverseLerp(rechtsLosgelatenCm, rechtsMaxIngedruktCm, esp32Reader.usbValue3)
                 : 0f;
 
             float rollInput = dbgRollRight - dbgRollLeft; // -1 .. 1
