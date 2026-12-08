@@ -9366,7 +9366,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 60b55481b70f9a84bb28e3637fd64bcb, type: 2}
     - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       propertyPath: m_Name
-      value: Ring3 (2)
+      value: Ring5
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       propertyPath: m_TagString
@@ -23666,7 +23666,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 60b55481b70f9a84bb28e3637fd64bcb, type: 2}
     - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       propertyPath: m_Name
-      value: Ring3 (4)
+      value: Ring7
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       propertyPath: m_TagString
@@ -24608,7 +24608,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 60b55481b70f9a84bb28e3637fd64bcb, type: 2}
     - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       propertyPath: m_Name
-      value: Ring3 (3)
+      value: Ring6
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       propertyPath: m_TagString
@@ -39016,7 +39016,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 60b55481b70f9a84bb28e3637fd64bcb, type: 2}
     - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       propertyPath: m_Name
-      value: Ring3 (5)
+      value: Ring8
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       propertyPath: m_TagString
@@ -56997,7 +56997,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 60b55481b70f9a84bb28e3637fd64bcb, type: 2}
     - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       propertyPath: m_Name
-      value: Ring3 (1)
+      value: Ring4
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       propertyPath: m_TagString
@@ -57239,6 +57239,11 @@ MonoBehaviour:
   - {fileID: 316359291}
   - {fileID: 640462537}
   - {fileID: 2102400058}
+  - {fileID: 1309564199}
+  - {fileID: 202915735}
+  - {fileID: 551820592}
+  - {fileID: 539643309}
+  - {fileID: 886579993}
 --- !u!1 &1317915076
 GameObject:
   m_ObjectHideFlags: 0

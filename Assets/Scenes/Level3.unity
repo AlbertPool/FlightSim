@@ -201,14 +201,14 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 13594957}
+      addedObject: {fileID: 13594961}
   m_SourcePrefab: {fileID: 100100000, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
 --- !u!1 &13594956 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
   m_PrefabInstance: {fileID: 13594955}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &13594957
+--- !u!114 &13594961
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -217,14 +217,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 13594956}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c3f77c91265a3f4a8786ff40824bd18, type: 3}
+  m_Script: {fileID: 11500000, guid: 1a1d22d689a847b4da5887d87363e58f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RingTrigger
   playerTag: Player
-  hitRadius: 0.8
+  hitRadius: 1.5
   hitOffset: {x: 0, y: 0, z: 0}
   hideOnHit: 1
-  fadeDuration: 2
+  fadeDuration: 1
   hitSound: {fileID: 0}
 --- !u!1 &54242308
 GameObject:
@@ -360,12 +360,12 @@ MonoBehaviour:
   frontWingMaxDeflection: 8
   frontWingResponseSpeed: 45
   esp32Reader: {fileID: 2096457168}
-  sensorMinCm: 7.64
-  sensorMaxCm: 10.61
-  rollLeftReleasedCm: 18
-  rollLeftPressedCm: 20.2
-  rollRightReleasedCm: 19.9
-  rollRightPressedCm: 21.31
+  hoogteVolOmlaagCm: 7.64
+  hoogteVolOmhoogCm: 10.61
+  linksLosgelatenCm: 18
+  linksMaxIngedruktCm: 20.2
+  rechtsLosgelatenCm: 19.9
+  rechtsMaxIngedruktCm: 21.31
   rollDeadzone: 0.1
   invertRoll: 0
   sensorMarginCm: 0.05
@@ -525,14 +525,14 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 137745362}
+      addedObject: {fileID: 137745366}
   m_SourcePrefab: {fileID: 100100000, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
 --- !u!1 &137745361 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
   m_PrefabInstance: {fileID: 137745360}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &137745362
+--- !u!114 &137745366
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -541,14 +541,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 137745361}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c3f77c91265a3f4a8786ff40824bd18, type: 3}
+  m_Script: {fileID: 11500000, guid: 1a1d22d689a847b4da5887d87363e58f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RingTrigger
   playerTag: Player
-  hitRadius: 0.8
+  hitRadius: 1.5
   hitOffset: {x: 0, y: 0, z: 0}
   hideOnHit: 1
-  fadeDuration: 2
+  fadeDuration: 1
   hitSound: {fileID: 0}
 --- !u!1 &193412165
 GameObject:
@@ -757,14 +757,14 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 262498740}
+      addedObject: {fileID: 262498744}
   m_SourcePrefab: {fileID: 100100000, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
 --- !u!1 &262498739 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
   m_PrefabInstance: {fileID: 262498738}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &262498740
+--- !u!114 &262498744
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -773,14 +773,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 262498739}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c3f77c91265a3f4a8786ff40824bd18, type: 3}
+  m_Script: {fileID: 11500000, guid: 1a1d22d689a847b4da5887d87363e58f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RingTrigger
   playerTag: Player
-  hitRadius: 0.8
+  hitRadius: 1.5
   hitOffset: {x: 0, y: 0, z: 0}
   hideOnHit: 1
-  fadeDuration: 2
+  fadeDuration: 1
   hitSound: {fileID: 0}
 --- !u!1001 &316359284
 PrefabInstance:
@@ -864,14 +864,14 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 316359287}
+      addedObject: {fileID: 316359291}
   m_SourcePrefab: {fileID: 100100000, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
 --- !u!1 &316359285 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
   m_PrefabInstance: {fileID: 316359284}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &316359287
+--- !u!114 &316359291
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -880,14 +880,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 316359285}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c3f77c91265a3f4a8786ff40824bd18, type: 3}
+  m_Script: {fileID: 11500000, guid: 1a1d22d689a847b4da5887d87363e58f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RingTrigger
   playerTag: Player
-  hitRadius: 0.8
+  hitRadius: 1.5
   hitOffset: {x: 0, y: 0, z: 0}
   hideOnHit: 1
-  fadeDuration: 2
+  fadeDuration: 1
   hitSound: {fileID: 0}
 --- !u!1 &405997481
 GameObject:
@@ -1677,14 +1677,14 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 737231974}
+      addedObject: {fileID: 737231978}
   m_SourcePrefab: {fileID: 100100000, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
 --- !u!1 &737231973 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
   m_PrefabInstance: {fileID: 737231972}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &737231974
+--- !u!114 &737231978
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1693,14 +1693,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 737231973}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c3f77c91265a3f4a8786ff40824bd18, type: 3}
+  m_Script: {fileID: 11500000, guid: 1a1d22d689a847b4da5887d87363e58f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RingTrigger
   playerTag: Player
-  hitRadius: 0.8
+  hitRadius: 1.5
   hitOffset: {x: 0, y: 0, z: 0}
   hideOnHit: 1
-  fadeDuration: 2
+  fadeDuration: 1
   hitSound: {fileID: 0}
 --- !u!1001 &743639880
 PrefabInstance:
@@ -1784,34 +1784,16 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 743639882}
+      addedObject: {fileID: 743639883}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 743639883}
+      addedObject: {fileID: 743639887}
   m_SourcePrefab: {fileID: 100100000, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
 --- !u!1 &743639881 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
   m_PrefabInstance: {fileID: 743639880}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &743639882
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 743639881}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c3f77c91265a3f4a8786ff40824bd18, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RingTrigger
-  playerTag: Player
-  hitRadius: 0.8
-  hitOffset: {x: 0, y: 0, z: 0}
-  hideOnHit: 1
-  fadeDuration: 2
-  hitSound: {fileID: 0}
 --- !u!114 &743639883
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1824,6 +1806,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8422178590f0e3949a823aac9e08c13f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+--- !u!114 &743639887
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 743639881}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a1d22d689a847b4da5887d87363e58f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RingTrigger
+  playerTag: Player
+  hitRadius: 1.5
+  hitOffset: {x: 0, y: 0, z: 0}
+  hideOnHit: 1
+  fadeDuration: 1
+  hitSound: {fileID: 0}
 --- !u!1 &766332151
 GameObject:
   m_ObjectHideFlags: 0
@@ -2285,14 +2285,14 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 897660852}
+      addedObject: {fileID: 897660856}
   m_SourcePrefab: {fileID: 100100000, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
 --- !u!1 &897660851 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
   m_PrefabInstance: {fileID: 897660850}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &897660852
+--- !u!114 &897660856
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2301,14 +2301,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 897660851}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c3f77c91265a3f4a8786ff40824bd18, type: 3}
+  m_Script: {fileID: 11500000, guid: 1a1d22d689a847b4da5887d87363e58f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RingTrigger
   playerTag: Player
-  hitRadius: 0.8
+  hitRadius: 1.5
   hitOffset: {x: 0, y: 0, z: 0}
   hideOnHit: 1
-  fadeDuration: 2
+  fadeDuration: 1
   hitSound: {fileID: 0}
 --- !u!1 &1060222782
 GameObject:
@@ -2462,14 +2462,14 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1073944872}
+      addedObject: {fileID: 1073944876}
   m_SourcePrefab: {fileID: 100100000, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
 --- !u!1 &1073944871 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
   m_PrefabInstance: {fileID: 1073944870}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1073944872
+--- !u!114 &1073944876
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2478,14 +2478,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 1073944871}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c3f77c91265a3f4a8786ff40824bd18, type: 3}
+  m_Script: {fileID: 11500000, guid: 1a1d22d689a847b4da5887d87363e58f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RingTrigger
   playerTag: Player
-  hitRadius: 0.8
+  hitRadius: 1.5
   hitOffset: {x: 0, y: 0, z: 0}
   hideOnHit: 1
-  fadeDuration: 2
+  fadeDuration: 1
   hitSound: {fileID: 0}
 --- !u!1001 &1078340207
 PrefabInstance:
@@ -2950,14 +2950,14 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1413932848}
+      addedObject: {fileID: 1413932852}
   m_SourcePrefab: {fileID: 100100000, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
 --- !u!1 &1413932847 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
   m_PrefabInstance: {fileID: 1413932846}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1413932848
+--- !u!114 &1413932852
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2966,14 +2966,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 1413932847}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c3f77c91265a3f4a8786ff40824bd18, type: 3}
+  m_Script: {fileID: 11500000, guid: 1a1d22d689a847b4da5887d87363e58f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RingTrigger
   playerTag: Player
-  hitRadius: 0.8
+  hitRadius: 1.5
   hitOffset: {x: 0, y: 0, z: 0}
   hideOnHit: 1
-  fadeDuration: 2
+  fadeDuration: 1
   hitSound: {fileID: 0}
 --- !u!1 &1554267134
 GameObject:
@@ -3646,14 +3646,14 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1713170743}
+      addedObject: {fileID: 1713170747}
   m_SourcePrefab: {fileID: 100100000, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
 --- !u!1 &1713170742 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
   m_PrefabInstance: {fileID: 1713170741}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1713170743
+--- !u!114 &1713170747
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3662,14 +3662,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 1713170742}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c3f77c91265a3f4a8786ff40824bd18, type: 3}
+  m_Script: {fileID: 11500000, guid: 1a1d22d689a847b4da5887d87363e58f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RingTrigger
   playerTag: Player
-  hitRadius: 0.8
+  hitRadius: 1.5
   hitOffset: {x: 0, y: 0, z: 0}
   hideOnHit: 1
-  fadeDuration: 2
+  fadeDuration: 1
   hitSound: {fileID: 0}
 --- !u!1 &1927279970
 GameObject:
@@ -3833,22 +3833,22 @@ MonoBehaviour:
   m_GameObject: {fileID: 1316813776}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 79a34be782194e3fba95df7942f33ef0, type: 3}
+  m_Script: {fileID: 11500000, guid: f30ab71ad82856940bb9c062a56d254e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   visualIndicatorManager: {fileID: 1582004258}
   ringManager: {fileID: 1124540084}
   orderedRings:
-  - {fileID: 316359287}
-  - {fileID: 1073944872}
-  - {fileID: 897660852}
-  - {fileID: 1713170743}
-  - {fileID: 137745362}
-  - {fileID: 262498740}
-  - {fileID: 1413932848}
-  - {fileID: 13594957}
-  - {fileID: 737231974}
-  - {fileID: 743639882}
+  - {fileID: 316359291}
+  - {fileID: 1073944876}
+  - {fileID: 897660856}
+  - {fileID: 1713170747}
+  - {fileID: 137745366}
+  - {fileID: 262498744}
+  - {fileID: 1413932852}
+  - {fileID: 13594961}
+  - {fileID: 737231978}
+  - {fileID: 743639887}
 --- !u!1 &2019404595
 GameObject:
   m_ObjectHideFlags: 0
@@ -3959,6 +3959,9 @@ MonoBehaviour:
   retryInterval: 3
   preferredPort: 
   bootWaitSeconds: 2
+  handshakeTimeout: 4
+  dataTimeout: 5
+  enableDtrRts: 1
   debugLogs: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
