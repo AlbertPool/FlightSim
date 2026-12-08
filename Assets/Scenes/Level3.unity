@@ -362,8 +362,12 @@ MonoBehaviour:
   esp32Reader: {fileID: 2096457168}
   sensorMinCm: 4
   sensorMaxCm: 10
-  rollSensorMinCm: 3
-  rollSensorMaxCm: 6
+  rollLeftReleasedCm: 8
+  rollLeftPressedCm: 3
+  rollRightReleasedCm: 8
+  rollRightPressedCm: 3
+  rollDeadzone: 0.1
+  invertRoll: 0
   sensorMarginCm: 0.05
   groundCheckDistance: 4
   groundLayers:
@@ -1781,6 +1785,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       insertIndex: -1
       addedObject: {fileID: 743639882}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 743639883}
   m_SourcePrefab: {fileID: 100100000, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
 --- !u!1 &743639881 stripped
 GameObject:
@@ -1805,6 +1812,18 @@ MonoBehaviour:
   hideOnHit: 1
   fadeDuration: 2
   hitSound: {fileID: 0}
+--- !u!114 &743639883
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 743639881}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8422178590f0e3949a823aac9e08c13f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &766332151
 GameObject:
   m_ObjectHideFlags: 0
@@ -3934,6 +3953,8 @@ MonoBehaviour:
   targetValue: 0
   usbValue2: 0
   targetValue2: 0
+  usbValue3: 0
+  targetValue3: 0
   smoothSpeed: 5
   retryInterval: 3
   preferredPort: 
