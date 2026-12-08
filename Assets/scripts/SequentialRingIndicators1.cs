@@ -12,9 +12,28 @@ public class SequentialRingIndicators : MonoBehaviour
     private readonly List<RingTrigger> trackedRings = new();
     private readonly List<TargetIndicatorId> indicatorIds = new();
     private int activeRingIndex;
+    private bool started;
+    private bool initialized;
+
+    // Setup runs in Start (and not OnEnable) so every ring, the RingManager and the
+    // indicator managers have finished Awake first. Scene load order differs per level,
+    // so relying on OnEnable made the sequence break in some scenes.
+    private void Start()
+    {
+        started = true;
+        Initialize();
+    }
 
     private void OnEnable()
     {
+        if (started)
+            Initialize();
+    }
+
+    private void Initialize()
+    {
+        if (initialized) return;
+
         if (visualIndicatorManager == null)
             visualIndicatorManager = FindAnyObjectByType<VisualIndicatorManager>();
 
@@ -37,6 +56,7 @@ public class SequentialRingIndicators : MonoBehaviour
 
         visualIndicatorManager.AddIndicatorMode = AddIndicatorMode.Manual;
         ringManager.RingWasHit += HandleRingWasHit;
+        initialized = true;
 
         foreach (var ring in orderedRings)
         {
@@ -65,6 +85,9 @@ public class SequentialRingIndicators : MonoBehaviour
 
     private void OnDisable()
     {
+        if (!initialized) return;
+        initialized = false;
+
         if (ringManager != null)
             ringManager.RingWasHit -= HandleRingWasHit;
 
