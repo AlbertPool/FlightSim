@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using System;
 using System.IO.Ports;
@@ -19,6 +20,10 @@ public class ESP32reader : MonoBehaviour
     public float usbValue3;
     public float targetValue3;
 
+    [Header("Knop")]
+    public bool buttonPressed;
+    public bool HasButton { get; private set; }
+
     [Header("Instellingen")]
     public float smoothSpeed = 5f;
     public float retryInterval = 3f;
@@ -38,6 +43,7 @@ public class ESP32reader : MonoBehaviour
     private float receivedHeight;
     private float receivedRollLeft;
     private float receivedRollRight;
+    private bool receivedButtonState;
 
     public bool HasHeight { get; private set; }
     public bool HasRollLeft { get; private set; }
@@ -201,30 +207,35 @@ public class ESP32reader : MonoBehaviour
             {
                 string line = port.ReadLine().Trim();
 
-                if (ParseSensorData(line, out float height, out float rollL, out float rollR))
+                if (ParseSensorData(
+                    line,
+                    out float height,
+                    out float rollL,
+                    out float rollR,
+                    out int button))
                 {
                     lock (dataLock)
                     {
-                        // Sensor 1: Hoogte
                         if (height >= 0)
                         {
                             receivedHeight = height;
                             HasHeight = true;
                         }
 
-                        // Sensor 2: Roll links
                         if (rollL >= 0)
                         {
                             receivedRollLeft = rollL;
                             HasRollLeft = true;
                         }
 
-                        // Sensor 3: Roll rechts
                         if (rollR >= 0)
                         {
                             receivedRollRight = rollR;
                             HasRollRight = true;
                         }
+
+                        receivedButtonState = button == 1;
+                        HasButton = true;
                     }
                 }
             }
@@ -242,16 +253,24 @@ public class ESP32reader : MonoBehaviour
         }
     }
 
-    // Formaat van de ESP32: hoogte,rollLinks,rollRechts
-    bool ParseSensorData(string line, out float height, out float rollL, out float rollR)
+    // Formaat:
+    // hoogte,rollLinks,rollRechts,knop
+
+    bool ParseSensorData(
+        string line,
+        out float height,
+        out float rollL,
+        out float rollR,
+        out int button)
     {
         height = -1;
         rollL = -1;
         rollR = -1;
+        button = 0;
 
         string[] parts = line.Split(',');
 
-        if (parts.Length < 3)
+        if (parts.Length < 4)
             return false;
 
         bool validHeight = float.TryParse(
@@ -275,7 +294,16 @@ public class ESP32reader : MonoBehaviour
             out rollR
         );
 
-        return validHeight && validRollL && validRollR;
+        bool validButton = int.TryParse(
+            parts[3].Trim(),
+            out button
+        );
+
+        return validHeight &&
+               validRollL &&
+               validRollR &&
+               validButton &&
+               (button == 0 || button == 1);
     }
 
     void Update()
@@ -290,6 +318,9 @@ public class ESP32reader : MonoBehaviour
 
             if (HasRollRight)
                 targetValue3 = receivedRollRight;
+
+            if (HasButton)
+                buttonPressed = receivedButtonState;
         }
 
         float t = 1f - Mathf.Exp(-smoothSpeed * Time.deltaTime);
