@@ -241,7 +241,7 @@ public class ESP32reader : MonoBehaviour
                     lastLine = line;
 
                     if (line == "ESP32_CONTROLLER" ||
-                        (ParseSensorData(line, out _, out _, out _) && ++dataLines >= 3))
+                        (ParseSensorData(line, out _, out _, out _, out _) && ++dataLines >= 3))
                     {
                         reason = "ok";
                         return sp;
