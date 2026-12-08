@@ -1571,12 +1571,12 @@ MonoBehaviour:
   frontWingMaxDeflection: 8
   frontWingResponseSpeed: 45
   esp32Reader: {fileID: 2096457168}
-  sensorMinCm: 4
-  sensorMaxCm: 10
-  rollLeftReleasedCm: 8
-  rollLeftPressedCm: 3
-  rollRightReleasedCm: 8
-  rollRightPressedCm: 3
+  hoogteVolOmlaagCm: 4
+  hoogteVolOmhoogCm: 10
+  linksLosgelatenCm: 8
+  linksMaxIngedruktCm: 3
+  rechtsLosgelatenCm: 8
+  rechtsMaxIngedruktCm: 3
   rollDeadzone: 0.1
   invertRoll: 0
   sensorMarginCm: 0.05
@@ -2393,20 +2393,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 87658938}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c3f77c91265a3f4a8786ff40824bd18, type: 3}
+  m_Script: {fileID: 11500000, guid: 1a1d22d689a847b4da5887d87363e58f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RingTrigger
   playerTag: Player
-  hitRadius: 0.8
+  hitRadius: 1.5
   hitOffset: {x: 0, y: 0, z: 0}
   hideOnHit: 1
-  fadeDuration: 2
+  fadeDuration: 1
   hitSound: {fileID: 0}
---- !u!4 &87658942 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
-  m_PrefabInstance: {fileID: 87658937}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &89463960
 GameObject:
   m_ObjectHideFlags: 0
@@ -9473,20 +9468,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 264463362}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c3f77c91265a3f4a8786ff40824bd18, type: 3}
+  m_Script: {fileID: 11500000, guid: 1a1d22d689a847b4da5887d87363e58f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RingTrigger
   playerTag: Player
-  hitRadius: 0.8
+  hitRadius: 1.5
   hitOffset: {x: 0, y: 0, z: 0}
   hideOnHit: 1
-  fadeDuration: 2
+  fadeDuration: 1
   hitSound: {fileID: 0}
---- !u!4 &264463366 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
-  m_PrefabInstance: {fileID: 264463361}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &266382606
 GameObject:
   m_ObjectHideFlags: 0
@@ -11474,11 +11464,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
   m_PrefabInstance: {fileID: 316359284}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &316359286 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
-  m_PrefabInstance: {fileID: 316359284}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &316359287
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11488,14 +11473,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 316359285}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c3f77c91265a3f4a8786ff40824bd18, type: 3}
+  m_Script: {fileID: 11500000, guid: 1a1d22d689a847b4da5887d87363e58f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RingTrigger
   playerTag: Player
-  hitRadius: 0.8
+  hitRadius: 1.5
   hitOffset: {x: 0, y: 0, z: 0}
   hideOnHit: 1
-  fadeDuration: 2
+  fadeDuration: 1
   hitSound: {fileID: 0}
 --- !u!1 &318302394
 GameObject:
@@ -26150,20 +26135,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 728788415}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c3f77c91265a3f4a8786ff40824bd18, type: 3}
+  m_Script: {fileID: 11500000, guid: 1a1d22d689a847b4da5887d87363e58f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RingTrigger
   playerTag: Player
-  hitRadius: 0.8
+  hitRadius: 1.5
   hitOffset: {x: 0, y: 0, z: 0}
   hideOnHit: 1
-  fadeDuration: 2
+  fadeDuration: 1
   hitSound: {fileID: 0}
---- !u!4 &728788419 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
-  m_PrefabInstance: {fileID: 728788414}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &729974594
 GameObject:
   m_ObjectHideFlags: 0
@@ -45692,7 +45672,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1316813778}
-  - component: {fileID: 1316813777}
   - component: {fileID: 2000003001}
   m_Layer: 0
   m_Name: Sequential Ring Indicators
@@ -45701,25 +45680,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1316813777
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1316813776}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 71b70b7c253f5aa41b1dea527de0ff1a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _targetIndicatorManager: {fileID: 2019404596}
-  _targets:
-  - {fileID: 316359286}
-  - {fileID: 1332299039}
-  - {fileID: 264463366}
-  - {fileID: 87658942}
-  - {fileID: 728788419}
 --- !u!4 &1316813778
 Transform:
   m_ObjectHideFlags: 0
@@ -46344,20 +46304,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 1332299035}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c3f77c91265a3f4a8786ff40824bd18, type: 3}
+  m_Script: {fileID: 11500000, guid: 1a1d22d689a847b4da5887d87363e58f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RingTrigger
   playerTag: Player
-  hitRadius: 0.8
+  hitRadius: 1.5
   hitOffset: {x: 0, y: 0, z: 0}
   hideOnHit: 1
-  fadeDuration: 2
+  fadeDuration: 1
   hitSound: {fileID: 0}
---- !u!4 &1332299039 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
-  m_PrefabInstance: {fileID: 1332299034}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1334189916
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -66318,7 +66273,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1316813776}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 79a34be782194e3fba95df7942f33ef0, type: 3}
+  m_Script: {fileID: 11500000, guid: f30ab71ad82856940bb9c062a56d254e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   visualIndicatorManager: {fileID: 1582004258}
@@ -69441,10 +69396,14 @@ MonoBehaviour:
   targetValue2: 0
   usbValue3: 0
   targetValue3: 0
+  buttonPressed: 0
   smoothSpeed: 5
   retryInterval: 3
   preferredPort: 
   bootWaitSeconds: 2
+  handshakeTimeout: 4
+  dataTimeout: 5
+  enableDtrRts: 1
   debugLogs: 1
 --- !u!1 &2100204805
 GameObject:
