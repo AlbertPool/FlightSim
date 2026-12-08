@@ -344,17 +344,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlaneScript
   forwardSpeed: 20
-  forwardAcceleration: 10
-  verticalSpeed: 12.68
-  maxVerticalSpeed: 24.9
-  maxHeightMeters: 250
-  bankedClimbSideSpeed: 2.29
-  turnSpeed: 24.2
-  maxBankAngle: 380.5
-  bankSpeed: 34.7
+  forwardAcceleration: 5
+  verticalSpeed: 5
+  maxVerticalSpeed: 10
+  maxHeightMeters: 70
+  bankedClimbSideSpeed: 0
+  turnSpeed: 20
+  maxBankAngle: 30
+  bankSpeed: 15
   oppositeTurnLevelingMultiplier: 1.5
-  maxPitchAngle: 305.2
-  pitchSpeed: 7.31
+  maxPitchAngle: 20
+  pitchSpeed: 10
   oppositePitchLevelingMultiplier: 1.5
   frontWing: {fileID: 0}
   frontWingMaxDeflection: 8
@@ -3955,6 +3955,7 @@ MonoBehaviour:
   targetValue2: 0
   usbValue3: 0
   targetValue3: 0
+  buttonPressed: 0
   smoothSpeed: 5
   retryInterval: 3
   preferredPort: 
