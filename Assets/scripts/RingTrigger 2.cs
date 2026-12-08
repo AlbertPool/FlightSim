@@ -46,6 +46,13 @@ public class RingTrigger : MonoBehaviour
 
     private void Awake()
     {
+        EnsureRenderers();
+    }
+
+    private void EnsureRenderers()
+    {
+        if (ringRenderers != null) return;
+
         ringRenderers = GetComponentsInChildren<Renderer>(true);
         initialRendererStates = new bool[ringRenderers.Length];
         for (var i = 0; i < ringRenderers.Length; i++)
@@ -113,6 +120,7 @@ public class RingTrigger : MonoBehaviour
 
     public void SetSequenceActive(bool active)
     {
+        EnsureRenderers();
         sequenceActive = active;
         ResetPlaneTracking();
 
