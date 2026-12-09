@@ -9402,7 +9402,8 @@ MonoBehaviour:
   hitOffset: {x: 0, y: 0, z: 0.5}
   hideOnHit: 1
   fadeDuration: 1
-  hitSound: {fileID: 0}
+  hitSound: {fileID: 8300000, guid: 02df06ddc85ae6e418a6e008ddfa86fe, type: 3}
+  hitSoundDecibels: 0
 --- !u!1001 &205433276
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14303,7 +14304,8 @@ MonoBehaviour:
   hitOffset: {x: 0, y: 0, z: 0.5}
   hideOnHit: 1
   fadeDuration: 1
-  hitSound: {fileID: 0}
+  hitSound: {fileID: 8300000, guid: 02df06ddc85ae6e418a6e008ddfa86fe, type: 3}
+  hitSoundDecibels: 0
 --- !u!1 &318302394
 GameObject:
   m_ObjectHideFlags: 0
@@ -23702,7 +23704,8 @@ MonoBehaviour:
   hitOffset: {x: 0, y: 0, z: 0.5}
   hideOnHit: 1
   fadeDuration: 1
-  hitSound: {fileID: 0}
+  hitSound: {fileID: 8300000, guid: 02df06ddc85ae6e418a6e008ddfa86fe, type: 3}
+  hitSoundDecibels: 0
 --- !u!1 &540507618
 GameObject:
   m_ObjectHideFlags: 0
@@ -24644,7 +24647,8 @@ MonoBehaviour:
   hitOffset: {x: 0, y: 0, z: 0.5}
   hideOnHit: 1
   fadeDuration: 1
-  hitSound: {fileID: 0}
+  hitSound: {fileID: 8300000, guid: 02df06ddc85ae6e418a6e008ddfa86fe, type: 3}
+  hitSoundDecibels: 0
 --- !u!1 &551860607
 GameObject:
   m_ObjectHideFlags: 0
@@ -29518,7 +29522,8 @@ MonoBehaviour:
   hitOffset: {x: 0, y: 0, z: 0.5}
   hideOnHit: 1
   fadeDuration: 1
-  hitSound: {fileID: 0}
+  hitSound: {fileID: 8300000, guid: 02df06ddc85ae6e418a6e008ddfa86fe, type: 3}
+  hitSoundDecibels: 0
 --- !u!1 &641227443
 GameObject:
   m_ObjectHideFlags: 0
@@ -39051,7 +39056,8 @@ MonoBehaviour:
   hitOffset: {x: 0, y: 0, z: 0.5}
   hideOnHit: 1
   fadeDuration: 1
-  hitSound: {fileID: 0}
+  hitSound: {fileID: 8300000, guid: 02df06ddc85ae6e418a6e008ddfa86fe, type: 3}
+  hitSoundDecibels: 0
 --- !u!1 &886843378
 GameObject:
   m_ObjectHideFlags: 0
@@ -57037,7 +57043,8 @@ MonoBehaviour:
   hitOffset: {x: 0, y: 0, z: 0.5}
   hideOnHit: 1
   fadeDuration: 1
-  hitSound: {fileID: 0}
+  hitSound: {fileID: 8300000, guid: 02df06ddc85ae6e418a6e008ddfa86fe, type: 3}
+  hitSoundDecibels: 0
 --- !u!1001 &1312938813
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -88233,7 +88240,8 @@ MonoBehaviour:
   hitOffset: {x: 0, y: 0, z: 0.5}
   hideOnHit: 1
   fadeDuration: 1
-  hitSound: {fileID: 0}
+  hitSound: {fileID: 8300000, guid: 02df06ddc85ae6e418a6e008ddfa86fe, type: 3}
+  hitSoundDecibels: 0
 --- !u!1001 &2103056780
 PrefabInstance:
   m_ObjectHideFlags: 0
