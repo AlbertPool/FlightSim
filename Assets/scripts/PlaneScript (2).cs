@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Globalization;
+using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -76,6 +77,9 @@ public class PlaneScript : MonoBehaviour
     [Tooltip("Hoe vaak (in seconden) de status in de Console komt.")]
     [SerializeField] private float debugInterval = 0.5f;
 
+    private const float ResetHoldDuration = 5f;
+    private static bool resetTriggeredWhileButtonHeld;
+
     private float currentBankAngle;
     private float currentPitchAngle;
     private float currentForwardSpeed;
@@ -83,7 +87,8 @@ public class PlaneScript : MonoBehaviour
     private float currentFrontWingAngle;
 
     private bool engineStarted;
-    private bool prevEspButton;
+    private bool prevStartButton;
+    private float buttonHeldTime;
     private bool isLanding;
     private float timeNearGround;
 
@@ -172,7 +177,8 @@ public class PlaneScript : MonoBehaviour
         currentForwardSpeed = 0f;
 
         // Knop die al ingedrukt is bij het laden telt niet als 'indrukken'.
-        prevEspButton = esp32Reader != null && esp32Reader.HasButton && esp32Reader.buttonPressed;
+        prevStartButton = (esp32Reader != null && esp32Reader.HasButton && esp32Reader.buttonPressed)
+            || Input.GetKey(KeyCode.T);
 
         // Kalibratie uit een eerdere scene meteen toepassen.
         if (SensorCalibration.IsReady && SensorCalibration.Current != null)
@@ -217,12 +223,31 @@ public class PlaneScript : MonoBehaviour
 
     void Update()
     {
-        // ESP32-knop = startknop (alleen bij het indrukken, niet bij vasthouden). T blijft de backup.
+        // ESP32-knop = startknop (T blijft de backup); vasthouden reset naar de eerste scene.
         bool espButton = esp32Reader != null && esp32Reader.HasButton && esp32Reader.buttonPressed;
-        bool espButtonDown = espButton && !prevEspButton;
-        prevEspButton = espButton;
+        bool startButtonHeld = espButton || Input.GetKey(KeyCode.T);
+        bool startButtonDown = startButtonHeld && !prevStartButton;
+        prevStartButton = startButtonHeld;
 
-        if (Input.GetKeyDown(KeyCode.T) || espButtonDown)
+        if (startButtonHeld)
+        {
+            buttonHeldTime += Time.unscaledDeltaTime;
+
+            if (!resetTriggeredWhileButtonHeld && buttonHeldTime > ResetHoldDuration)
+            {
+                resetTriggeredWhileButtonHeld = true;
+                Debug.Log("[Plane] Knop langer dan 5 seconden vastgehouden. Eerste scene wordt geladen.", this);
+                SceneManager.LoadScene(0);
+                return;
+            }
+        }
+        else
+        {
+            buttonHeldTime = 0f;
+            resetTriggeredWhileButtonHeld = false;
+        }
+
+        if (startButtonDown)
         {
             if (!engineStarted && !isLanding && InfoScreen.BlocksStart)
             {
