@@ -1449,7 +1449,7 @@ GameObject:
   - component: {fileID: 54242311}
   - component: {fileID: 54242310}
   - component: {fileID: 54242314}
-  - component: {fileID: 54242313}
+  - component: {fileID: 54242315}
   m_Layer: 0
   m_Name: PlaneModel
   m_TagString: Player
@@ -1542,7 +1542,7 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &54242313
+--- !u!114 &54242314
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1551,14 +1551,27 @@ MonoBehaviour:
   m_GameObject: {fileID: 54242308}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c903219665147564ab39958e77fb9bcf, type: 3}
+  m_Script: {fileID: 11500000, guid: af1df53eb96b5a64ebaba729493ac670, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VerticalOnlyLock
+  plane: {fileID: 54242315}
+--- !u!114 &54242315
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 54242308}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a606827da88381c41b15908015a0a305, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlaneScript
   forwardSpeed: 20
   forwardAcceleration: 5
   verticalSpeed: 5
   maxVerticalSpeed: 10
-  maxHeightMeters: 70
+  maxHeightMeters: 100
   bankedClimbSideSpeed: 0
   turnSpeed: 20
   maxBankAngle: 30
@@ -1567,12 +1580,12 @@ MonoBehaviour:
   maxPitchAngle: 20
   pitchSpeed: 10
   oppositePitchLevelingMultiplier: 1.5
-  frontWing: {fileID: 0}
+  frontWing: {fileID: 330724863}
   frontWingMaxDeflection: 8
   frontWingResponseSpeed: 45
   esp32Reader: {fileID: 2096457168}
-  hoogteVolOmlaagCm: 4
-  hoogteVolOmhoogCm: 10
+  hoogteVolOmlaagCm: 3
+  hoogteVolOmhoogCm: 6
   linksLosgelatenCm: 8
   linksMaxIngedruktCm: 3
   rechtsLosgelatenCm: 8
@@ -1589,19 +1602,6 @@ MonoBehaviour:
   landingSinkSpeed: 3
   debugLogs: 1
   debugInterval: 0.5
---- !u!114 &54242314
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 54242308}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: af1df53eb96b5a64ebaba729493ac670, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VerticalOnlyLock
-  plane: {fileID: 54242313}
 --- !u!1 &59682084
 GameObject:
   m_ObjectHideFlags: 0
@@ -11739,6 +11739,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 6922090860405651935, guid: 8e45ec6d903e49d082a78df23ece5fc8, type: 3}
   m_PrefabInstance: {fileID: 323663961}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &330724863 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7942816438788599155, guid: 14ba38315928ffd4a99d50b5028b7efa, type: 3}
+  m_PrefabInstance: {fileID: 1078340207}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &331771998
 GameObject:
@@ -25400,6 +25405,7 @@ GameObject:
   - component: {fileID: 721033839}
   - component: {fileID: 721033842}
   - component: {fileID: 721033841}
+  - component: {fileID: 721033843}
   m_Layer: 5
   m_Name: Tutorial
   m_TagString: Untagged
@@ -25481,10 +25487,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c185fc23a06cb64fbb255472512028e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TutorialFade
-  dismissAction: {fileID: 0}
-  fallbackKey: 34
+  esp32Reader: {fileID: 0}
+  backupKey: 116
   fadeDuration: 0.75
-  minShowTime: 1
   disableWhenDone: 1
   onHidden:
     m_PersistentCalls:
@@ -25501,6 +25506,25 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &721033843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 721033837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48b2136d53934614cb4e61de6c90f541, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialFade
+  esp32Reader: {fileID: 2096457168}
+  backupKey: 116
+  fadeDuration: 0.75
+  disableWhenDone: 1
+  onHidden:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &723336772
 GameObject:
   m_ObjectHideFlags: 0
@@ -69385,7 +69409,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2096457166}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0553f023cd78a507e9c89aa7e5f12962, type: 3}
   m_Name: 
@@ -69398,8 +69422,9 @@ MonoBehaviour:
   targetValue3: 0
   buttonPressed: 0
   smoothSpeed: 5
-  retryInterval: 3
+  retryDelay: 0.3
   preferredPort: 
+  quickProbeTimeout: 1
   bootWaitSeconds: 2
   handshakeTimeout: 4
   dataTimeout: 5

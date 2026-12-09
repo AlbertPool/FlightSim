@@ -6,21 +6,21 @@ using UnityEngine.Serialization;
 public class PlaneScript : MonoBehaviour
 {
     [Header("Vliegtuig")]
-    [SerializeField] private float forwardSpeed = 40f;
+    [SerializeField] private float forwardSpeed = 20f;
     [SerializeField] private float forwardAcceleration = 5f;
 
-    [SerializeField] private float verticalSpeed = 20f;
-    [SerializeField] private float maxVerticalSpeed = 40f;
-    [SerializeField] private float maxHeightMeters = 70f;
+    [SerializeField] private float verticalSpeed = 5f;
+    [SerializeField] private float maxVerticalSpeed = 10f;
+    [SerializeField] private float maxHeightMeters = 100f;
 
-    [SerializeField] private float bankedClimbSideSpeed = 20f;
-    [SerializeField] private float turnSpeed = 40f;
+    [SerializeField] private float bankedClimbSideSpeed = 0f;
+    [SerializeField] private float turnSpeed = 20f;
     [SerializeField] private float maxBankAngle = 30f;
     [SerializeField] private float bankSpeed = 15f;
     [SerializeField] private float oppositeTurnLevelingMultiplier = 1.5f;
 
     [SerializeField] private float maxPitchAngle = 20f;
-    [SerializeField] private float pitchSpeed = 15f;
+    [SerializeField] private float pitchSpeed = 10f;
     [SerializeField] private float oppositePitchLevelingMultiplier = 1.5f;
 
     [SerializeField] private Transform frontWing;
@@ -83,6 +83,7 @@ public class PlaneScript : MonoBehaviour
     private float currentFrontWingAngle;
 
     private bool engineStarted;
+    private bool prevEspButton;
     private bool isLanding;
     private float timeNearGround;
 
@@ -170,12 +171,15 @@ public class PlaneScript : MonoBehaviour
     {
         currentForwardSpeed = 0f;
 
+        // Knop die al ingedrukt is bij het laden telt niet als 'indrukken'.
+        prevEspButton = esp32Reader != null && esp32Reader.HasButton && esp32Reader.buttonPressed;
+
         // Kalibratie uit een eerdere scene meteen toepassen.
         if (SensorCalibration.IsReady && SensorCalibration.Current != null)
             ApplyCalibration(SensorCalibration.Current);
 
         Debug.Log(SensorCalibration.IsReady
-            ? "[Plane] Klaar. Druk op T om de motor te starten."
+            ? "[Plane] Klaar. Druk op de knop (of T) om de motor te starten."
             : "[Plane] Wacht op sensorkalibratie voordat de motor kan starten.", this);
     }
 
@@ -213,17 +217,26 @@ public class PlaneScript : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.T))
+        // ESP32-knop = startknop (alleen bij het indrukken, niet bij vasthouden). T blijft de backup.
+        bool espButton = esp32Reader != null && esp32Reader.HasButton && esp32Reader.buttonPressed;
+        bool espButtonDown = espButton && !prevEspButton;
+        prevEspButton = espButton;
+
+        if (Input.GetKeyDown(KeyCode.T) || espButtonDown)
         {
             if (!engineStarted && !isLanding && !SensorCalibration.IsReady)
             {
                 SensorCalibration.NotifyStartBlocked();
-                Debug.Log("[Plane] T ingedrukt, maar de sensorkalibratie is nog niet klaar.", this);
+                Debug.Log("[Plane] Start ingedrukt, maar de sensorkalibratie is nog niet klaar.", this);
             }
             else if (!engineStarted && !isLanding)
             {
                 engineStarted = true;
                 Debug.Log("[Plane] Motor GESTART.", this);
+
+                // Startknop (ESP32-knop of T): instructies wegfaden.
+                foreach (TutorialFade tutorial in FindObjectsByType<TutorialFade>(FindObjectsSortMode.None))
+                    tutorial.Hide();
             }
             else if (CanLand)
             {
@@ -233,7 +246,7 @@ public class PlaneScript : MonoBehaviour
             }
             else
             {
-                Debug.Log("[Plane] T ingedrukt, maar landen kan nog niet. Tijd bij de grond: "
+                Debug.Log("[Plane] Knop/T ingedrukt, maar landen kan nog niet. Tijd bij de grond: "
                     + timeNearGround.ToString("F2", CultureInfo.InvariantCulture)
                     + " / " + landingHoldTime.ToString("F2", CultureInfo.InvariantCulture) + " s", this);
             }
@@ -471,7 +484,7 @@ public class PlaneScript : MonoBehaviour
     {
         string reason = "";
 
-        if (!engineStarted) reason = " (motor staat uit, druk T)";
+        if (!engineStarted) reason = " (motor staat uit, druk de knop of T)";
         else if (esp32Reader == null) reason = " (esp32Reader is LEEG)";
         else if (!esp32Reader.HasReceivedValue) reason = " (nog geen geldige ESP32-data)";
 

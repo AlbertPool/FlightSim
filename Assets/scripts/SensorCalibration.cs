@@ -221,8 +221,17 @@ public class SensorCalibration : MonoBehaviour
     {
         if (reader == null && Time.unscaledTime >= nextReaderSearch)
         {
-            reader = FindFirstObjectByType<ESP32reader>();
+            reader = FindFirstObjectByType<ESP32reader>(FindObjectsInactive.Include);
             nextReaderSearch = Time.unscaledTime + 0.5f;
+
+            // Staat de ESP32reader uit (vinkje in de Inspector of GameObject inactief),
+            // dan zoekt hij nooit naar de ESP32. Daarom hier automatisch aanzetten.
+            if (reader != null && (!reader.enabled || !reader.gameObject.activeInHierarchy))
+            {
+                Debug.LogWarning("[Kalibratie] ESP32reader op '" + reader.name + "' stond UIT. Automatisch aangezet zodat hij de ESP32 gaat zoeken.", reader);
+                reader.gameObject.SetActive(true);
+                reader.enabled = true;
+            }
         }
 
         HandleKeys();
