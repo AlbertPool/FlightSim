@@ -7,6 +7,8 @@ using UnityEngine.Localization;
 // Put this script on the plane (the same object as PlaneScript and the Box Collider).
 public class HeightMeter : MonoBehaviour
 {
+    [Tooltip("Uit = hoogte wordt niet op het scherm getoond (wel nog gemeten voor de max-hoogte van het vliegtuig).")]
+    [SerializeField] private bool showOnScreen = false;
     [Tooltip("Optional: a TextMeshPro text on your Canvas. If empty, a simple on-screen label is drawn.")]
     [SerializeField] private TMP_Text heightText;
     [Tooltip("Which layers count as ground (e.g. Terrain). Default: everything.")]
@@ -48,7 +50,9 @@ public class HeightMeter : MonoBehaviour
 
         if (heightText != null)
         {
-            heightText.text = $"{DisplayLabel}: {HeightInMeters:0} m";
+            heightText.gameObject.SetActive(showOnScreen);
+            if (showOnScreen)
+                heightText.text = $"{DisplayLabel}: {HeightInMeters:0} m";
         }
     }
 
@@ -86,7 +90,7 @@ public class HeightMeter : MonoBehaviour
     // Fallback display when no TextMeshPro text is assigned
     void OnGUI()
     {
-        if (heightText != null) return;
+        if (!showOnScreen || heightText != null) return;
 
         GUIStyle style = new GUIStyle(GUI.skin.label)
         {

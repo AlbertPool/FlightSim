@@ -60,6 +60,7 @@ public class TutorialFade : MonoBehaviour
     {
         if (isFading || !isActiveAndEnabled) return;
         if (!SensorCalibration.IsReady) return;
+        if (InfoScreen.BlocksStart) return; // eerst het infoscherm sluiten
 
         StartCoroutine(FadeOut());
     }
