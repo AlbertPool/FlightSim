@@ -1957,7 +1957,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 54242308}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c903219665147564ab39958e77fb9bcf, type: 3}
+  m_Script: {fileID: 11500000, guid: a606827da88381c41b15908015a0a305, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlaneScript
   forwardSpeed: 20
@@ -1973,16 +1973,16 @@ MonoBehaviour:
   maxPitchAngle: 20
   pitchSpeed: 10
   oppositePitchLevelingMultiplier: 1.5
-  frontWing: {fileID: 0}
+  frontWing: {fileID: 1078340209}
   frontWingMaxDeflection: 8
   frontWingResponseSpeed: 45
   esp32Reader: {fileID: 2096457168}
-  hoogteVolOmlaagCm: 7.64
-  hoogteVolOmhoogCm: 10.61
-  linksLosgelatenCm: 17.2
-  linksMaxIngedruktCm: 20.2
-  rechtsLosgelatenCm: 19.2
-  rechtsMaxIngedruktCm: 21.31
+  hoogteVolOmlaagCm: 4
+  hoogteVolOmhoogCm: 10
+  linksLosgelatenCm: 8
+  linksMaxIngedruktCm: 3
+  rechtsLosgelatenCm: 8
+  rechtsMaxIngedruktCm: 3
   rollDeadzone: 0.1
   invertRoll: 0
   sensorMarginCm: 0.05
@@ -46459,6 +46459,11 @@ PrefabInstance:
 --- !u!4 &1078340208 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 14ba38315928ffd4a99d50b5028b7efa, type: 3}
+  m_PrefabInstance: {fileID: 1078340207}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1078340209 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7942816438788599155, guid: 14ba38315928ffd4a99d50b5028b7efa, type: 3}
   m_PrefabInstance: {fileID: 1078340207}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1078764438
