@@ -1,26 +1,27 @@
+
 using UnityEngine;
 using UnityEngine.Rendering;
 
-/// <summary>
-/// Put this on every ring. It checks whether the plane crosses the active ring through its hole.
-/// </summary>
 public class RingTrigger : MonoBehaviour
 {
     [Header("Detection")]
     [Tooltip("Tag on the root of the plane (AirplaneRoot).")]
     [SerializeField] private string playerTag = "Player";
 
-    [Tooltip("Radius of the hit zone inside the ring (local units). Tweak until the yellow gizmo fills the hole.")]
+    [Tooltip("Radius of the hit zone inside the ring.")]
     [SerializeField] private float hitRadius = 1.5f;
 
-    [Tooltip("Offset of the hit zone if the ring's pivot isn't in the centre.")]
+    [Tooltip("Offset of the hit zone.")]
     [SerializeField] private Vector3 hitOffset = Vector3.zero;
 
     [Header("Feedback")]
-    [Tooltip("Fade out the ring after it's been hit.")]
     [SerializeField] private bool hideOnHit = true;
     [SerializeField, Min(0.01f)] private float fadeDuration = 1f;
     [SerializeField] private AudioClip hitSound;
+
+    [Header("Hit Sound Volume")]
+    [Tooltip("Volume in decibels. 0 = original volume, -10 = quieter, -20 = much quieter.")]
+    [SerializeField] private float hitSoundDecibels = 0f;
 
     public bool IsHit { get; private set; }
 
@@ -36,6 +37,7 @@ public class RingTrigger : MonoBehaviour
     private Material[][] originalMaterials;
     private readonly System.Collections.Generic.List<Material> fadeMaterials = new();
     private readonly System.Collections.Generic.List<FadeColor> fadeColors = new();
+
     private bool sequenceActive = true;
     private bool isFading;
     private float fadeElapsed;
@@ -55,6 +57,7 @@ public class RingTrigger : MonoBehaviour
 
         ringRenderers = GetComponentsInChildren<Renderer>(true);
         initialRendererStates = new bool[ringRenderers.Length];
+
         for (var i = 0; i < ringRenderers.Length; i++)
             initialRendererStates[i] = ringRenderers[i].enabled;
     }
@@ -62,6 +65,7 @@ public class RingTrigger : MonoBehaviour
     private void Start()
     {
         GameObject player = GameObject.FindGameObjectWithTag(playerTag);
+
         if (player != null)
         {
             playerTransform = player.transform;
@@ -93,20 +97,28 @@ public class RingTrigger : MonoBehaviour
             return;
         }
 
-        bool crossedPlane = (previousPlaneDistance < 0f && currentPlaneDistance >= 0f)
-            || (previousPlaneDistance > 0f && currentPlaneDistance <= 0f);
+        bool crossedPlane =
+            (previousPlaneDistance < 0f && currentPlaneDistance >= 0f) ||
+            (previousPlaneDistance > 0f && currentPlaneDistance <= 0f);
 
         if (crossedPlane)
         {
-            float crossingFraction = previousPlaneDistance
-                / (previousPlaneDistance - currentPlaneDistance);
+            float crossingFraction = previousPlaneDistance /
+                (previousPlaneDistance - currentPlaneDistance);
+
             Vector3 crossingPosition = Vector3.Lerp(
                 previousPlayerPosition,
                 currentPlayerPosition,
                 crossingFraction
             );
-            Vector3 crossingLocalPosition = transform.InverseTransformPoint(crossingPosition) - hitOffset;
-            Vector2 distanceFromCenter = new Vector2(crossingLocalPosition.x, crossingLocalPosition.y);
+
+            Vector3 crossingLocalPosition =
+                transform.InverseTransformPoint(crossingPosition) - hitOffset;
+
+            Vector2 distanceFromCenter = new Vector2(
+                crossingLocalPosition.x,
+                crossingLocalPosition.y
+            );
 
             if (distanceFromCenter.magnitude <= hitRadius)
                 RegisterHit();
@@ -137,6 +149,7 @@ public class RingTrigger : MonoBehaviour
     private void ResetPlaneTracking()
     {
         hasPreviousPlaneDistance = playerTransform != null;
+
         if (!hasPreviousPlaneDistance) return;
 
         previousPlayerPosition = playerTransform.position;
@@ -150,7 +163,15 @@ public class RingTrigger : MonoBehaviour
         IsHit = true;
 
         if (hitSound != null)
-            AudioSource.PlayClipAtPoint(hitSound, transform.position);
+        {
+            float volume = Mathf.Pow(10f, hitSoundDecibels / 20f);
+
+            AudioSource.PlayClipAtPoint(
+                hitSound,
+                transform.position,
+                volume
+            );
+        }
 
         if (hideOnHit)
             BeginFadeOut();
@@ -164,6 +185,7 @@ public class RingTrigger : MonoBehaviour
 
         fadeElapsed += Time.deltaTime;
         float progress = Mathf.Clamp01(fadeElapsed / fadeDuration);
+
         foreach (FadeColor fadeColor in fadeColors)
         {
             Color color = fadeColor.initialColor;
@@ -188,6 +210,7 @@ public class RingTrigger : MonoBehaviour
 
             Material[] sourceMaterials = ringRenderer.sharedMaterials;
             Material[] instances = new Material[sourceMaterials.Length];
+
             originalMaterials[rendererIndex] = sourceMaterials;
 
             for (int materialIndex = 0; materialIndex < sourceMaterials.Length; materialIndex++)
@@ -212,6 +235,7 @@ public class RingTrigger : MonoBehaviour
                 }
 
                 ConfigureTransparentMaterial(instance);
+
                 fadeColors.Add(new FadeColor
                 {
                     material = instance,
@@ -247,8 +271,10 @@ public class RingTrigger : MonoBehaviour
 
         if (material.HasProperty("_SrcBlend"))
             material.SetInt("_SrcBlend", (int)BlendMode.SrcAlpha);
+
         if (material.HasProperty("_DstBlend"))
             material.SetInt("_DstBlend", (int)BlendMode.OneMinusSrcAlpha);
+
         if (material.HasProperty("_ZWrite"))
             material.SetInt("_ZWrite", 0);
 
@@ -299,7 +325,6 @@ public class RingTrigger : MonoBehaviour
         }
     }
 
-    // Shows the pass-through radius in the Scene view so you can size it.
     private void OnDrawGizmos()
     {
         Gizmos.color = IsHit ? Color.green : Color.yellow;
