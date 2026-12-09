@@ -1815,11 +1815,8 @@ MonoBehaviour:
   hitOffset: {x: 0, y: 0, z: 0}
   hideOnHit: 1
   fadeDuration: 1
-<<<<<<< HEAD
   hitSound: {fileID: 8300000, guid: 02df06ddc85ae6e418a6e008ddfa86fe, type: 3}
   hitSoundDecibels: 0
-=======
-  hitSound: {fileID: 0}
 --- !u!114 &743639892
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1832,7 +1829,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8422178590f0e3949a823aac9e08c13f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RingTriggerWin
->>>>>>> c7aaef5f7edfffe4191a2244e064bf0e57bab946
 --- !u!1 &766332151
 GameObject:
   m_ObjectHideFlags: 0
