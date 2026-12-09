@@ -224,7 +224,11 @@ public class PlaneScript : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.T) || espButtonDown)
         {
-            if (!engineStarted && !isLanding && !SensorCalibration.IsReady)
+            if (!engineStarted && !isLanding && InfoScreen.BlocksStart)
+            {
+                // Deze druk sluit eerst het infoscherm; het vliegtuig start bij de volgende druk.
+            }
+            else if (!engineStarted && !isLanding && !SensorCalibration.IsReady)
             {
                 SensorCalibration.NotifyStartBlocked();
                 Debug.Log("[Plane] Start ingedrukt, maar de sensorkalibratie is nog niet klaar.", this);
