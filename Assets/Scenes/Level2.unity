@@ -1977,8 +1977,8 @@ MonoBehaviour:
   frontWingMaxDeflection: 8
   frontWingResponseSpeed: 45
   esp32Reader: {fileID: 2096457168}
-  hoogteVolOmlaagCm: 3
-  hoogteVolOmhoogCm: 6
+  hoogteVolOmlaagCm: 4
+  hoogteVolOmhoogCm: 10
   linksLosgelatenCm: 8
   linksMaxIngedruktCm: 3
   rechtsLosgelatenCm: 8
@@ -87771,7 +87771,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2096457166}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0553f023cd78a507e9c89aa7e5f12962, type: 3}
   m_Name: 
