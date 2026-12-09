@@ -67,7 +67,7 @@ public class PlaneScript : MonoBehaviour
     [Header("Landing")]
     [SerializeField] private float groundCheckDistance = 4f;
     [SerializeField] private LayerMask groundLayers = ~0;
-    [SerializeField] private float landingHoldTime = 1f;
+    private const float AutomaticLandingDelay = 2f;
     [SerializeField] private float landingBrakeDeceleration = 15f;
     [SerializeField] private float landingSinkSpeed = 3f;
 
@@ -102,7 +102,7 @@ public class PlaneScript : MonoBehaviour
     private float dbgRollRight;
 
     private bool AllRingsHit => RingManager.Instance != null && RingManager.Instance.AllRingsHit;
-    public bool CanLand => engineStarted && AllRingsHit && timeNearGround >= landingHoldTime;
+    public bool CanLand => engineStarted && AllRingsHit && timeNearGround >= AutomaticLandingDelay;
     public bool IsLanding => isLanding;
     public bool EngineStarted => engineStarted;
 
@@ -238,18 +238,6 @@ public class PlaneScript : MonoBehaviour
                 foreach (TutorialFade tutorial in FindObjectsByType<TutorialFade>(FindObjectsSortMode.None))
                     tutorial.Hide();
             }
-            else if (CanLand)
-            {
-                engineStarted = false;
-                isLanding = true;
-                Debug.Log("[Plane] Landing gestart.", this);
-            }
-            else
-            {
-                Debug.Log("[Plane] Knop/T ingedrukt, maar landen kan nog niet. Tijd bij de grond: "
-                    + timeNearGround.ToString("F2", CultureInfo.InvariantCulture)
-                    + " / " + landingHoldTime.ToString("F2", CultureInfo.InvariantCulture) + " s", this);
-            }
         }
     }
 
@@ -265,6 +253,14 @@ public class PlaneScript : MonoBehaviour
         else
         {
             timeNearGround = 0f;
+        }
+
+        if (CanLand)
+        {
+            engineStarted = false;
+            isLanding = true;
+            Debug.Log("[Plane] Automatische landing gestart na "
+                + AutomaticLandingDelay.ToString("F0", CultureInfo.InvariantCulture) + " seconden bij de grond.", this);
         }
 
         // Forward movement
