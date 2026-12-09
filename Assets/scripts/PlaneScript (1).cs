@@ -103,6 +103,7 @@ public class PlaneScript : MonoBehaviour
     private bool AllRingsHit => RingManager.Instance != null && RingManager.Instance.AllRingsHit;
     public bool CanLand => engineStarted && AllRingsHit && timeNearGround >= landingHoldTime;
     public bool IsLanding => isLanding;
+    public bool EngineStarted => engineStarted;
 
     // Wordt aangezet door VerticalOnlyLock (alleen in level 1)
     public bool HorizontalLocked { get; set; }
@@ -155,17 +156,71 @@ public class PlaneScript : MonoBehaviour
         }
     }
 
+    void OnEnable()
+    {
+        SensorCalibration.Calibrated += ApplyCalibration;
+    }
+
+    void OnDisable()
+    {
+        SensorCalibration.Calibrated -= ApplyCalibration;
+    }
+
     void Start()
     {
         currentForwardSpeed = 0f;
-        Debug.Log("[Plane] Klaar. Druk op T om de motor te starten.", this);
+
+        // Kalibratie uit een eerdere scene meteen toepassen.
+        if (SensorCalibration.IsReady && SensorCalibration.Current != null)
+            ApplyCalibration(SensorCalibration.Current);
+
+        Debug.Log(SensorCalibration.IsReady
+            ? "[Plane] Klaar. Druk op T om de motor te starten."
+            : "[Plane] Wacht op sensorkalibratie voordat de motor kan starten.", this);
+    }
+
+    // Zet de automatisch gekalibreerde sensorwaardes (cm) in dit vliegtuig.
+    public void ApplyCalibration(SensorCalibrationData d)
+    {
+        if (d == null)
+            return;
+
+        if (d.hasHoogte)
+        {
+            hoogteVolOmlaagCm = d.hoogteVolOmlaagCm;
+            hoogteVolOmhoogCm = d.hoogteVolOmhoogCm;
+        }
+
+        if (d.hasLinks)
+        {
+            linksLosgelatenCm = d.linksLosgelatenCm;
+            linksMaxIngedruktCm = d.linksMaxIngedruktCm;
+        }
+
+        if (d.hasRechts)
+        {
+            rechtsLosgelatenCm = d.rechtsLosgelatenCm;
+            rechtsMaxIngedruktCm = d.rechtsMaxIngedruktCm;
+        }
+
+        Debug.Log("[Plane] Kalibratie toegepast: hoogte " + hoogteVolOmlaagCm.ToString("F1", CultureInfo.InvariantCulture)
+            + "-" + hoogteVolOmhoogCm.ToString("F1", CultureInfo.InvariantCulture)
+            + " cm | links " + linksLosgelatenCm.ToString("F1", CultureInfo.InvariantCulture)
+            + "->" + linksMaxIngedruktCm.ToString("F1", CultureInfo.InvariantCulture)
+            + " cm | rechts " + rechtsLosgelatenCm.ToString("F1", CultureInfo.InvariantCulture)
+            + "->" + rechtsMaxIngedruktCm.ToString("F1", CultureInfo.InvariantCulture) + " cm", this);
     }
 
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.T))
         {
-            if (!engineStarted && !isLanding)
+            if (!engineStarted && !isLanding && !SensorCalibration.IsReady)
+            {
+                SensorCalibration.NotifyStartBlocked();
+                Debug.Log("[Plane] T ingedrukt, maar de sensorkalibratie is nog niet klaar.", this);
+            }
+            else if (!engineStarted && !isLanding)
             {
                 engineStarted = true;
                 Debug.Log("[Plane] Motor GESTART.", this);
