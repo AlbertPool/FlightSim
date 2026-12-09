@@ -4,10 +4,37 @@ using UnityEngine.SceneManagement;
 public class RingTriggerWin : MonoBehaviour
 {
     private bool hasTriggered;
+    private RingTrigger ring;
+    private RingManager ringManager;
 
-    private void OnTriggerEnter(Collider other)
+    private void Start()
     {
-        if (hasTriggered || !IsPlayer(other.transform))
+        ring = GetComponent<RingTrigger>();
+        if (ring == null)
+        {
+            Debug.LogError("RingTriggerWin requires a RingTrigger on the same object.", this);
+            return;
+        }
+
+        ringManager = RingManager.Instance;
+        if (ringManager == null)
+        {
+            Debug.LogError("RingTriggerWin requires a RingManager in the scene.", this);
+            return;
+        }
+
+        ringManager.RingWasHit += HandleRingWasHit;
+    }
+
+    private void OnDestroy()
+    {
+        if (ringManager != null)
+            ringManager.RingWasHit -= HandleRingWasHit;
+    }
+
+    private void HandleRingWasHit(RingTrigger hitRing)
+    {
+        if (hasTriggered || hitRing != ring)
             return;
 
         hasTriggered = true;
@@ -30,18 +57,5 @@ public class RingTriggerWin : MonoBehaviour
         }
 
         SceneManager.LoadSceneAsync(nextBuildIndex);
-    }
-
-    private static bool IsPlayer(Transform other)
-    {
-        while (other != null)
-        {
-            if (other.CompareTag("Player"))
-                return true;
-
-            other = other.parent;
-        }
-
-        return false;
     }
 }

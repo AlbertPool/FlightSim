@@ -347,7 +347,7 @@ MonoBehaviour:
   forwardAcceleration: 5
   verticalSpeed: 5
   maxVerticalSpeed: 10
-  maxHeightMeters: 70
+  maxHeightMeters: 250
   bankedClimbSideSpeed: 0
   turnSpeed: 20
   maxBankAngle: 30
@@ -362,9 +362,9 @@ MonoBehaviour:
   esp32Reader: {fileID: 2096457168}
   hoogteVolOmlaagCm: 7.64
   hoogteVolOmhoogCm: 10.61
-  linksLosgelatenCm: 18
+  linksLosgelatenCm: 17.2
   linksMaxIngedruktCm: 20.2
-  rechtsLosgelatenCm: 19.9
+  rechtsLosgelatenCm: 19.2
   rechtsMaxIngedruktCm: 21.31
   rollDeadzone: 0.1
   invertRoll: 0
@@ -1784,28 +1784,16 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 743639883}
+      addedObject: {fileID: 743639887}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 743639887}
+      addedObject: {fileID: 743639892}
   m_SourcePrefab: {fileID: 100100000, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
 --- !u!1 &743639881 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 1eb4d62a564d9094993214172d7328c8, type: 3}
   m_PrefabInstance: {fileID: 743639880}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &743639883
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 743639881}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8422178590f0e3949a823aac9e08c13f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
 --- !u!114 &743639887
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1824,6 +1812,18 @@ MonoBehaviour:
   hideOnHit: 1
   fadeDuration: 1
   hitSound: {fileID: 0}
+--- !u!114 &743639892
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 743639881}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8422178590f0e3949a823aac9e08c13f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RingTriggerWin
 --- !u!1 &766332151
 GameObject:
   m_ObjectHideFlags: 0

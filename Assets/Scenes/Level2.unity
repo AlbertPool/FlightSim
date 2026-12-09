@@ -1964,7 +1964,7 @@ MonoBehaviour:
   forwardAcceleration: 5
   verticalSpeed: 5
   maxVerticalSpeed: 10
-  maxHeightMeters: 70
+  maxHeightMeters: 100
   bankedClimbSideSpeed: 0
   turnSpeed: 20
   maxBankAngle: 30
@@ -1977,12 +1977,12 @@ MonoBehaviour:
   frontWingMaxDeflection: 8
   frontWingResponseSpeed: 45
   esp32Reader: {fileID: 2096457168}
-  hoogteVolOmlaagCm: 4
-  hoogteVolOmhoogCm: 10
-  linksLosgelatenCm: 8
-  linksMaxIngedruktCm: 3
-  rechtsLosgelatenCm: 8
-  rechtsMaxIngedruktCm: 3
+  hoogteVolOmlaagCm: 7.64
+  hoogteVolOmhoogCm: 10.61
+  linksLosgelatenCm: 17.2
+  linksMaxIngedruktCm: 20.2
+  rechtsLosgelatenCm: 19.2
+  rechtsMaxIngedruktCm: 21.31
   rollDeadzone: 0.1
   invertRoll: 0
   sensorMarginCm: 0.05
@@ -87766,7 +87766,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2096457166}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0553f023cd78a507e9c89aa7e5f12962, type: 3}
   m_Name: 
@@ -87777,6 +87777,7 @@ MonoBehaviour:
   targetValue2: 0
   usbValue3: 0
   targetValue3: 0
+  buttonPressed: 0
   smoothSpeed: 5
   retryInterval: 3
   preferredPort: 
